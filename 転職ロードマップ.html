@@ -1,0 +1,724 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>グランドスタッフからの転職ロードマップ</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Zen+Maru+Gothic:wght@700;900&display=swap">
+<style>
+/* Layout: 1カラム。ゲート（段階）を順にくぐる構成。PCでは図解を横並び、スマホでは縦積み */
+:root {
+  --bg: #F2F5F9;
+  --surface: #FFFFFF;
+  --ink: #1A2238;
+  --muted: #59637C;
+  --line: #DAE0EA;
+  --sky: #2B6CB0;  --sky-soft: #E2ECF7;
+  --gold: #A9781F; --gold-soft: #F6EDDA;
+  --rose: #BC4A67; --rose-soft: #F8E5EA;
+  --green: #2A8463; --green-soft: #DFF1E8;
+  --ticket: #1E2D4F; --ticket-ink: #F4F6FB; --ticket-muted: #A9B6D3;
+  --f-display: "Zen Maru Gothic", "Hiragino Maru Gothic ProN", "Yu Gothic", sans-serif;
+  --f-body: "Zen Kaku Gothic New", "Hiragino Sans", "Yu Gothic", "Meiryo", sans-serif;
+  --f-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0F141E; --surface: #171F2E; --ink: #E7EBF3; --muted: #9CA7BE; --line: #2A3447;
+    --sky: #7EB0E8; --sky-soft: #1B2B42;
+    --gold: #E0B862; --gold-soft: #302717;
+    --rose: #EE8BA4; --rose-soft: #37202B;
+    --green: #6CCAA5; --green-soft: #16302A;
+    --ticket: #22345C; --ticket-ink: #F4F6FB; --ticket-muted: #A9B6D3;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0F141E; --surface: #171F2E; --ink: #E7EBF3; --muted: #9CA7BE; --line: #2A3447;
+  --sky: #7EB0E8; --sky-soft: #1B2B42;
+  --gold: #E0B862; --gold-soft: #302717;
+  --rose: #EE8BA4; --rose-soft: #37202B;
+  --green: #6CCAA5; --green-soft: #16302A;
+  --ticket: #22345C; --ticket-ink: #F4F6FB; --ticket-muted: #A9B6D3;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body {
+  line-break: strict;
+  overflow-wrap: anywhere;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--f-body);
+  font-size: 15.5px;
+  line-height: 1.8;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 28px 64px;
+  -webkit-text-size-adjust: 100%;
+}
+.wrap { max-width: 960px; margin: 0 auto; display: flex; flex-direction: column; gap: 56px; }
+h1, h2, h3 { font-family: var(--f-display); text-wrap: balance; line-height: 1.4; margin: 0; }
+h2 { font-size: clamp(1.35rem, 1.1rem + 1vw, 1.7rem); font-weight: 900; }
+h3 { font-size: 1.05rem; font-weight: 700; }
+p { margin: 0; }
+ul { margin: 0; padding-left: 1.2em; }
+.mono { font-family: var(--f-mono); letter-spacing: .06em; }
+.eyebrow { font-family: var(--f-mono); font-size: .72rem; letter-spacing: .16em; color: var(--muted); text-transform: uppercase; }
+.lead { color: var(--muted); max-width: 40em; }
+section { display: flex; flex-direction: column; gap: 20px; }
+.sec-head { display: flex; flex-direction: column; gap: 6px; }
+a { color: var(--sky); }
+:focus-visible { outline: 3px solid var(--sky); outline-offset: 2px; border-radius: 4px; }
+
+/* ---------- 見出し ---------- */
+.intro { display: flex; flex-direction: column; gap: 18px; }
+.intro h1 { font-size: clamp(1.7rem, 1.2rem + 2.4vw, 2.6rem); font-weight: 900; }
+.intro h1 span { color: var(--rose); }
+
+.toc { display: flex; flex-wrap: wrap; gap: 8px; }
+.toc a {
+  text-decoration: none; color: var(--ink); background: var(--surface);
+  border: 1px solid var(--line); border-radius: 999px; padding: 4px 14px; font-size: .85rem;
+}
+.toc a:hover { border-color: var(--sky); color: var(--sky); }
+
+/* ---------- 軸カード ---------- */
+.axis-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.axis {
+  background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+  padding: 16px; display: flex; flex-direction: column; gap: 8px;
+}
+.axis .tag { align-self: flex-start; font-size: .75rem; font-weight: 700; padding: 2px 10px; border-radius: 999px; }
+.axis p { font-size: .88rem; color: var(--muted); line-height: 1.7; }
+.t-sky { background: var(--sky-soft); color: var(--sky); }
+.t-gold { background: var(--gold-soft); color: var(--gold); }
+.t-rose { background: var(--rose-soft); color: var(--rose); }
+.t-green { background: var(--green-soft); color: var(--green); }
+.must {
+  background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px;
+  display: grid; grid-template-columns: auto 1fr; gap: 6px 16px; align-items: baseline;
+}
+.must .eyebrow { grid-column: 1 / -1; }
+.must b { font-family: var(--f-mono); color: var(--green); font-size: .85rem; }
+
+/* ---------- ルート図 ---------- */
+.diagram { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 20px; display: flex; flex-direction: column; gap: 14px; }
+.origin {
+  align-self: flex-start; display: flex; gap: 10px; align-items: center;
+  background: var(--ticket); color: var(--ticket-ink); border-radius: 10px; padding: 8px 14px; font-weight: 700; font-size: .92rem;
+}
+.origin .mono { font-size: .7rem; color: var(--ticket-muted); }
+.stage-head, .lane { display: grid; grid-template-columns: 112px repeat(3, minmax(0, 1fr)); gap: 0 26px; }
+.stage-head div { font-family: var(--f-mono); font-size: .7rem; letter-spacing: .12em; color: var(--muted); }
+.lane { align-items: stretch; }
+.lane-name { font-weight: 700; font-size: .9rem; display: flex; align-items: center; gap: 8px; }
+.lane-name i { width: 10px; height: 10px; border-radius: 50%; flex: none; }
+.node {
+  border-radius: 12px; padding: 10px 12px; font-size: .86rem; line-height: 1.55; position: relative;
+  border: 1px solid transparent;
+}
+.node b { display: block; font-size: .92rem; }
+.node small { color: var(--muted); font-size: .76rem; display: block; margin-top: 2px; }
+.node + .node::before {
+  content: "→"; position: absolute; left: -21px; top: 50%; transform: translateY(-50%);
+  color: var(--muted); font-size: .95rem;
+}
+.lane.sky .node { background: var(--sky-soft); } .lane.sky i { background: var(--sky); } .lane.sky .node b { color: var(--sky); }
+.lane.gold .node { background: var(--gold-soft); } .lane.gold i { background: var(--gold); } .lane.gold .node b { color: var(--gold); }
+.lane.rose .node { background: var(--rose-soft); } .lane.rose i { background: var(--rose); } .lane.rose .node b { color: var(--rose); }
+.base {
+  border: 1.5px dashed var(--green); color: var(--ink); border-radius: 12px; padding: 10px 14px; font-size: .88rem;
+  background: var(--green-soft);
+}
+.base b { color: var(--green); }
+
+/* ---------- 強みの言い換え ---------- */
+.scroll-x { overflow-x: auto; -webkit-overflow-scrolling: touch; border-radius: 14px; border: 1px solid var(--line); background: var(--surface); }
+table { border-collapse: collapse; width: 100%; font-size: .88rem; }
+th, td { text-align: left; padding: 12px 14px; border-bottom: 1px solid var(--line); vertical-align: top; line-height: 1.6; }
+th { font-family: var(--f-mono); font-weight: 500; font-size: .7rem; letter-spacing: .12em; color: var(--muted); background: var(--bg); white-space: nowrap; }
+tr:last-child td { border-bottom: 0; }
+.arrow-cell { color: var(--muted); width: 1%; padding-inline: 0; }
+.strong-tbl { min-width: 640px; }
+.strong-tbl td:first-child { font-weight: 700; }
+
+/* ---------- 職種マトリクス ---------- */
+.matrix { min-width: 760px; }
+.matrix td { vertical-align: middle; }
+.matrix td:first-child b { display: block; }
+.matrix td:first-child small { color: var(--muted); font-size: .76rem; }
+.dots { display: inline-flex; gap: 3px; }
+.dots span { width: 9px; height: 9px; border-radius: 50%; background: var(--line); }
+.dots span.on { background: var(--sky); }
+.grade { font-family: var(--f-display); font-weight: 900; font-size: 1.2rem; text-align: center; }
+.grade.a { color: var(--rose); } .grade.b { color: var(--sky); } .grade.c { color: var(--muted); }
+.note { font-size: .8rem; color: var(--muted); }
+
+.jobs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.job { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.job.pick { border-color: var(--rose); border-width: 1.5px; }
+.job-head { display: flex; justify-content: space-between; gap: 10px; align-items: flex-start; }
+.job-head .pill { flex: none; font-size: .72rem; font-weight: 700; padding: 2px 10px; border-radius: 999px; }
+.job dl { margin: 0; display: grid; grid-template-columns: 4.6em 1fr; gap: 4px 10px; font-size: .86rem; line-height: 1.65; }
+.job dt { color: var(--muted); font-weight: 500; }
+.job dd { margin: 0; }
+.job { cursor: pointer; transition: border-color .15s, box-shadow .15s; }
+.job:hover { border-color: var(--sky); }
+.job[aria-pressed="true"] { border-color: var(--sky); box-shadow: 0 0 0 2px var(--sky); }
+.open-hint { margin-top: auto; font-size: .78rem; font-weight: 700; color: var(--sky); }
+.tap-hint { font-size: .85rem; color: var(--muted); }
+.paren { display: block; font-size: .82em; font-weight: 500; color: var(--muted); }
+
+/* ---------- 内定までのステップ ---------- */
+.steps-panel {
+  background: var(--surface); border: 1px solid var(--line); border-radius: 18px;
+  padding: 20px; display: flex; flex-direction: column; gap: 18px; scroll-margin-top: 16px;
+}
+.sp-head { display: flex; flex-direction: column; gap: 4px; }
+.sp-head h3 { font-size: 1.2rem; }
+.sp-period {
+  align-self: flex-start; font-size: .78rem; font-weight: 700; padding: 2px 10px; border-radius: 999px;
+  background: var(--gold-soft); color: var(--gold);
+}
+.rail { list-style: none; margin: 0; padding: 0; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
+.rail li { position: relative; display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; }
+.rail li + li::before {
+  content: ""; position: absolute; top: 15px; right: 50%; width: 100%; height: 3px; background: var(--sky-soft);
+}
+.rail .n {
+  position: relative; z-index: 1; width: 32px; height: 32px; border-radius: 50%;
+  display: grid; place-items: center; font-family: var(--f-mono); font-weight: 600; font-size: .9rem;
+  background: var(--sky); color: var(--surface);
+}
+.rail li.goal .n { background: var(--rose); }
+.rail .l { font-size: .78rem; font-weight: 700; line-height: 1.35; }
+.flow { display: flex; flex-direction: column; gap: 8px; background: var(--bg); border-radius: 12px; padding: 12px 14px; }
+.flow-label { font-size: .75rem; color: var(--muted); font-weight: 700; }
+.flow-chain { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.fp { font-size: .82rem; padding: 3px 12px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line); line-height: 1.5; }
+.fp.goal { background: var(--rose-soft); color: var(--rose); border-color: transparent; font-weight: 700; }
+.fa { color: var(--muted); font-size: .85rem; }
+.fs { display: inline-flex; align-items: center; gap: 6px; max-width: 100%; }
+.step-list { display: flex; flex-direction: column; }
+.step { display: grid; grid-template-columns: 170px 1fr; gap: 6px 18px; padding: 12px 0; border-top: 1px solid var(--line); }
+.step:first-child { border-top: 0; padding-top: 0; }
+.step-tag { display: flex; flex-direction: column; gap: 2px; }
+.step-tag .mono { font-size: .7rem; color: var(--sky); font-weight: 600; }
+.step-tag b { font-family: var(--f-display); font-size: .98rem; }
+.step ul { font-size: .88rem; line-height: 1.7; display: flex; flex-direction: column; gap: 2px; }
+.sp-tip { display: flex; gap: 10px; align-items: baseline; background: var(--green-soft); border-radius: 12px; padding: 10px 14px; font-size: .88rem; }
+.sp-tip b { flex: none; color: var(--green); font-size: .78rem; }
+
+/* ---------- タイムライン ---------- */
+.board { display: flex; flex-direction: column; gap: 0; }
+.gate-row { display: grid; grid-template-columns: 150px 1fr; gap: 20px; position: relative; padding-bottom: 22px; }
+.gate-row:last-child { padding-bottom: 0; }
+.gate-tag { display: flex; flex-direction: column; gap: 2px; position: relative; padding-left: 26px; }
+.gate-tag::before {
+  content: ""; position: absolute; left: 4px; top: 6px; width: 12px; height: 12px; border-radius: 50%;
+  background: var(--surface); border: 3px solid var(--sky);
+}
+.gate-row:not(:last-child) .gate-tag::after {
+  content: ""; position: absolute; left: 9px; top: 24px; bottom: -28px; width: 2px; background: var(--line);
+}
+.gate-tag .g { font-family: var(--f-mono); font-weight: 600; color: var(--sky); font-size: .82rem; letter-spacing: .1em; }
+.gate-tag .d { font-weight: 700; font-size: .95rem; }
+.gate-tag .age { font-size: .76rem; color: var(--muted); }
+.gate-body { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 14px 18px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.gate-body h3 { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.gate-body h3 .pill { font-family: var(--f-body); font-size: .72rem; padding: 1px 9px; border-radius: 999px; font-weight: 700; }
+.checks { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.checks label { display: flex; gap: 10px; align-items: flex-start; cursor: pointer; font-size: .9rem; line-height: 1.6; }
+.checks input { width: 18px; height: 18px; margin: 3px 0 0; accent-color: var(--green); flex: none; }
+.checks input:checked + span { color: var(--muted); text-decoration: line-through; text-decoration-color: var(--green); }
+.side-lane {
+  margin-top: 4px; display: flex; gap: 10px; align-items: baseline; font-size: .84rem;
+  background: var(--green-soft); border-radius: 10px; padding: 8px 12px;
+}
+.side-lane .mono { color: var(--green); font-size: .7rem; flex: none; }
+.progress { display: flex; align-items: center; gap: 12px; font-size: .85rem; color: var(--muted); }
+.progress .bar { flex: 1; height: 8px; background: var(--line); border-radius: 999px; overflow: hidden; max-width: 320px; }
+.progress .bar span { display: block; height: 100%; width: 0; background: var(--green); transition: width .3s; }
+.progress output { font-family: var(--f-mono); font-variant-numeric: tabular-nums; color: var(--ink); }
+
+/* ---------- 面接 ---------- */
+.two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.script { background: var(--bg); border-radius: 10px; padding: 12px 14px; font-size: .9rem; line-height: 1.85; }
+.script em { font-style: normal; background: var(--gold-soft); color: var(--ink); padding: 0 3px; border-radius: 3px; }
+.ng, .ok { display: flex; gap: 10px; align-items: baseline; font-size: .88rem; }
+.ng .mono, .ok .mono { flex: none; font-size: .7rem; padding: 1px 7px; border-radius: 6px; }
+.ng .mono { background: var(--rose-soft); color: var(--rose); }
+.ok .mono { background: var(--green-soft); color: var(--green); }
+.qa { display: flex; flex-direction: column; gap: 10px; }
+.qa div { border-top: 1px solid var(--line); padding-top: 10px; font-size: .88rem; }
+.qa div:first-child { border-top: 0; padding-top: 0; }
+.qa b { display: block; }
+.qa span { color: var(--muted); }
+
+/* ---------- 注意点 ---------- */
+.warn-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.warn { background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--gold); border-radius: 10px; padding: 12px 16px; font-size: .88rem; display: flex; flex-direction: column; gap: 4px; }
+.warn b { font-size: .95rem; }
+
+/* ---------- 今週 ---------- */
+.now { background: var(--ticket); color: var(--ticket-ink); border-radius: 18px; padding: 22px 24px; display: flex; flex-direction: column; gap: 14px; }
+.now .eyebrow { color: var(--ticket-muted); }
+.now ol { margin: 0; padding-left: 1.4em; display: flex; flex-direction: column; gap: 8px; }
+.now li::marker { font-family: var(--f-mono); color: var(--ticket-muted); }
+.foot { font-size: .78rem; color: var(--muted); line-height: 1.7; }
+
+/* ---------- レスポンシブ ---------- */
+@media (max-width: 860px) {
+  .axis-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 720px) {
+  .wrap { gap: 44px; }
+  .stage-head { display: none; }
+  .lane { grid-template-columns: 1fr; gap: 22px; border-top: 1px solid var(--line); padding-top: 14px; }
+  .lane-name { margin-bottom: -10px; }
+  .node + .node::before { content: "↓"; left: 50%; top: -20px; transform: translateX(-50%); }
+  .node .when { font-family: var(--f-mono); font-size: .66rem; letter-spacing: .1em; color: var(--muted); display: block; }
+  .jobs, .two, .warn-list { grid-template-columns: 1fr; }
+  .steps-panel { padding: 16px; }
+  .job-head { flex-direction: column; gap: 6px; }
+  .job-head .pill { order: -1; }
+  .job dl { grid-template-columns: 4.2em minmax(0, 1fr); }
+  .diagram { padding: 16px; }
+  .must { grid-template-columns: auto minmax(0, 1fr); padding: 14px 16px; }
+  .step { grid-template-columns: 1fr; }
+  .step-tag { flex-direction: row; align-items: baseline; gap: 8px; }
+  .rail .l { font-size: .7rem; }
+  .gate-row { grid-template-columns: 1fr; gap: 8px; }
+  .gate-tag { flex-direction: row; flex-wrap: wrap; gap: 4px 10px; align-items: baseline; }
+  .gate-row:not(:last-child) .gate-tag::after { display: none; }
+}
+@media (min-width: 721px) { .node .when { display: none; } }
+@media (max-width: 420px) {
+  .axis-grid { grid-template-columns: 1fr; }
+  .now { padding: 18px; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+
+<div class="wrap">
+
+  <!-- ===== ヒーロー ===== -->
+  <header class="intro">
+    <p class="eyebrow">Career Roadmap</p>
+    <nav class="toc" aria-label="目次">
+      <a href="#axis">転職の軸</a>
+      <a href="#map">ルート図</a>
+      <a href="#strength">強みの言い換え</a>
+      <a href="#jobs">職種の比較</a>
+      <a href="#timeline">スケジュール</a>
+      <a href="#interview">書類・面接</a>
+      <a href="#caution">注意点</a>    </nav>
+  </header>
+
+  <!-- ===== 軸 ===== -->
+  <section id="axis">
+    <div class="sec-head">
+      <p class="eyebrow">Your Compass</p>
+      <h2>転職の軸は4つ</h2>    </div>
+    <div class="axis-grid">
+      <div class="axis"><span class="tag t-green">生活リズム</span><h3>日勤中心・土日休み</h3><p>早朝・深夜シフトを卒業して、結婚や出産のあとも続けられる働き方に。</p></div>
+      <div class="axis"><span class="tag t-gold">学生支援</span><h3>若い人の一歩を応援</h3><p>就職や進路の相談に乗って、背中を押してあげる仕事。</p></div>
+      <div class="axis"><span class="tag t-rose">心のメンテナンス</span><h3>話を聴いて整える</h3><p>悩みを聴いて、前を向けるように寄り添う仕事。</p></div>
+      <div class="axis"><span class="tag t-sky">採用</span><h3>人と組織をつなぐ</h3><p>会社の顔として学生と出会って、入社まで一緒に走る仕事。</p></div>
+    </div>
+    <div class="must">
+      <p class="eyebrow">求人票でここだけは見てほしい条件</p>
+      <b>01</b><span>年間休日120日以上・土日祝休み（またはシフトでも日勤のみ）</span>
+      <b>02</b><span>月の平均残業20時間以内／夜勤・早朝勤務なし</span>
+      <b>03</b><span>産休・育休の取得実績、時短勤務やリモートの制度がある</span>
+    </div>
+  </section>
+
+  <!-- ===== ルート図 ===== -->
+  <section id="map">
+    <div class="sec-head">
+      <p class="eyebrow">Route Map</p>
+      <h2>3つのルートと、その先</h2>
+      <p class="lead">いきなり理想の仕事にたどり着かなくても大丈夫。まずは未経験でも入れる仕事に就いて、経験と資格を積みながら数年後に専門的なポジションへ、っていう2段階で考えるのがおすすめ。</p>
+    </div>
+    <div class="diagram">
+      <div class="origin"><span class="mono">NOW</span>空港グランドスタッフ</div>
+      <div class="stage-head" aria-hidden="true">
+        <div></div><div>STEP 1 ｜ 入口の仕事（2027）</div><div>STEP 2 ｜ 専門性を積む（入社1〜3年目）</div><div>VISION ｜ その先</div>
+      </div>
+      <div class="lane sky">
+        <div class="lane-name"><i></i>採用ルート</div>
+        <div class="node"><span class="when">STEP 1 ｜ 2027</span><b>事業会社の人事（採用担当）</b>人事アシスタント・採用事務からでもOK<small>土日休みの求人が多い</small></div>
+        <div class="node"><span class="when">STEP 2 ｜ 入社1〜3年目</span><b>新卒採用の主担当</b>説明会・面接・内定者フォローを任される</div>
+        <div class="node"><span class="when">VISION ｜ その先</span><b>人事のプロ</b>採用から育成・研修、制度づくりへ広げる</div>
+      </div>
+      <div class="lane gold">
+        <div class="lane-name"><i></i>学生支援ルート</div>
+        <div class="node"><span class="when">STEP 1 ｜ 2027</span><b>大学職員／人材系の若手向けアドバイザー</b>大学職員は狙い撃ち、人材系は入りやすい入口<small>大学職員は倍率が高め</small></div>
+        <div class="node"><span class="when">STEP 2 ｜ 入社1〜3年目</span><b>キャリアセンターで就職支援</b>個別面談・ガイダンス・企業との窓口</div>
+        <div class="node"><span class="when">VISION ｜ その先</span><b>学生支援の専門職</b>キャリア教育の授業や企画を担う</div>
+      </div>
+      <div class="lane rose">
+        <div class="lane-name"><i></i>心のケアルート</div>
+        <div class="node"><span class="when">STEP 1 ｜ 2027</span><b>上の2ルートで働きながら学ぶ</b>まずは「聴く仕事」の土台をつくる<small>資格取得を並行</small></div>
+        <div class="node"><span class="when">STEP 2 ｜ 入社1〜3年目</span><b>面談・相談業務を担当</b>社員面談、学生相談、EAP企業など</div>
+        <div class="node"><span class="when">VISION ｜ その先</span><b>キャリア相談の専門家</b>社内の相談役、副業でのキャリア相談も</div>
+      </div>
+      <div class="base"><b>共通の土台：国家資格キャリアコンサルタント</b>　どのルートに進んでも「相談に乗るプロ」として見てもらえる資格。働きながら講習を受けて取っておくと強いよ。</div>
+    </div>
+  </section>
+
+  <!-- ===== 強み ===== -->
+  <section id="strength">
+    <div class="sec-head">
+      <p class="eyebrow">Translate Your Experience</p>
+      <h2>グランドスタッフの経験、ちゃんと強みになるよ</h2>
+      <p class="lead">「接客しかしてないし…」って思うかもしれないけど、言い換えると人事や学生支援で求められる力ばっかり。職務経歴書や面接では、真ん中の列の言葉を使ってみて。</p>
+    </div>
+    <div class="scroll-x">
+      <table class="strong-tbl">
+        <thead><tr><th>グランドスタッフでの経験</th><th></th><th>書類での言い換え</th><th>次の仕事で活きる場面</th></tr></thead>
+        <tbody>
+          <tr><td>遅延・欠航時のイレギュラー対応</td><td class="arrow-cell">→</td><td>想定外の状況での判断力・調整力</td><td>面接日程の急な変更、学生のトラブル対応</td></tr>
+          <tr><td>年齢・国籍を問わない多様なお客様への接客</td><td class="arrow-cell">→</td><td>相手に合わせて話を聴き、伝える力</td><td>キャリア面談、学生相談、内定者フォロー</td></tr>
+          <tr><td>定時運航・保安手順の徹底</td><td class="arrow-cell">→</td><td>期限とルールを守る正確さ</td><td>採用スケジュール管理、個人情報の取り扱い</td></tr>
+          <tr><td>不安そうなお客様への声かけ</td><td class="arrow-cell">→</td><td>相手の気持ちを察して先回りする力</td><td>緊張している学生や応募者への対応</td></tr>
+          <tr><td>身だしなみ・言葉づかい・第一印象</td><td class="arrow-cell">→</td><td>組織の「顔」として信頼される印象力</td><td>会社説明会、オープンキャンパス、採用広報</td></tr>
+          <tr><td>後輩指導・チームでの連携（経験があれば）</td><td class="arrow-cell">→</td><td>育成経験・チームワーク</td><td>新人研修、内定者研修の運営</td></tr>
+          <tr><td>英語でのご案内（経験があれば）</td><td class="arrow-cell">→</td><td>語学を使った対応力</td><td>留学生支援、外国籍人材の採用</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">エピソードは「状況 → 考えたこと → 行動 → 結果」の順で話して、数字を1つ入れると伝わりやすいよ（例：1日〇〇人を案内、〇件のクレームを解決、とか）。</p>
+  </section>
+
+  <!-- ===== 職種比較 ===== -->
+  <section id="jobs">
+    <div class="sec-head">
+      <p class="eyebrow">Destinations</p>
+      <h2>狙えそうな仕事くらべ</h2>
+      <p class="lead">●が多いほど当てはまる、っていう見方。あくまで一般的な傾向だから、最後は求人票と面接で確かめてね。</p>
+    </div>
+    <div class="scroll-x">
+      <table class="matrix">
+        <thead><tr><th>仕事</th><th>生活リズム</th><th>やりたい事との近さ</th><th>未経験での入りやすさ</th><th>長く続けやすさ</th><th>おすすめ</th></tr></thead>
+        <tbody id="matrix-body"></tbody>
+      </table>
+    </div>
+    <p class="tap-hint">気になるカードをタップすると、内定までのステップが下に出るよ。</p>
+    <div class="jobs" id="job-cards"></div>
+    <div class="steps-panel" id="steps-panel" aria-live="polite">
+      <div class="sp-head">
+        <p class="eyebrow">Steps to Offer ｜ 内定までのステップ</p>
+        <h3 id="sp-title"></h3>
+        <span class="sp-period" id="sp-period"></span>
+      </div>
+      <ol class="rail" id="sp-rail"></ol>
+      <div class="flow">
+        <span class="flow-label">選考の流れ</span>
+        <div class="flow-chain" id="sp-flow"></div>
+      </div>
+      <div class="step-list" id="sp-steps"></div>
+      <p class="sp-tip"><b>ひとこと</b><span id="sp-tip"></span></p>
+    </div>
+  </section>
+
+  <!-- ===== タイムライン ===== -->
+  <section id="timeline">
+    <div class="sec-head">
+      <p class="eyebrow">Departure Schedule</p>
+      <h2>半年のスケジュール（参考程度）</h2>
+      <p class="lead">今の仕事を続けながら進めるのが基本。シフト勤務だから、面接が入りそうな時期は希望休を早めに出しておこう。チェックはこの端末のブラウザに保存されるよ。</p>
+    </div>
+    <div class="progress"><span>達成</span><div class="bar"><span id="bar"></span></div><output id="count">0 / 0</output></div>
+    <div class="board">
+
+      <div class="gate-row">
+        <div class="gate-tag"><span class="g">GATE 1</span><span class="d">2026年12月</span></div>
+        <div class="gate-body">
+          <h3>自己分析と軸決め <span class="pill t-green">準備</span></h3>
+          <ul class="checks">
+            <li><label><input type="checkbox" id="c1-1"><span>「譲れない条件」を3つに絞って書き出す</span></label></li>
+            <li><label><input type="checkbox" id="c1-2"><span>グランドスタッフで印象に残っているエピソードを5つメモする（うれしかった・大変だった場面）</span></label></li>
+            <li><label><input type="checkbox" id="c1-3"><span>採用・学生支援・心のケアのうち、一番ワクワクする順に並べる</span></label></li>
+            <li><label><input type="checkbox" id="c1-4"><span>出身大学に卒業生向けのキャリア相談があるか調べる</span></label></li>          </ul>
+        </div>
+      </div>
+
+      <div class="gate-row">
+        <div class="gate-tag"><span class="g">GATE 2</span><span class="d">2027年1月</span></div>
+        <div class="gate-body">
+          <h3>書類と情報収集 <span class="pill t-sky">準備</span></h3>
+          <ul class="checks">
+            <li><label><input type="checkbox" id="c2-1"><span>履歴書・職務経歴書をつくる（上の「言い換え」を使う）</span></label></li>
+            <li><label><input type="checkbox" id="c2-2"><span>転職エージェントに2〜3社登録（大手総合型1社＋人事・管理部門に強い1社＋教育・大学職員に強い1社）</span></label></li>
+            <li><label><input type="checkbox" id="c2-3"><span>大学職員の求人は各大学の公式サイトにも出るので、気になる大学をリスト化</span></label></li>
+            <li><label><input type="checkbox" id="c2-4"><span>Excelの基本（関数・並べ替え・ピボット）をおさらい。採用管理でよく使うよ</span></label></li>
+          </ul>
+          <div class="side-lane"><span class="mono">並行</span><span>キャリアコンサルタント養成講習を開始（オンラインや週末コースあり。給付金の対象講座もあるので確認）</span></div>
+        </div>
+      </div>
+
+      <div class="gate-row">
+        <div class="gate-tag"><span class="g">GATE 3</span><span class="d">2027年2〜4月</span></div>
+        <div class="gate-body">
+          <h3>応募と面接 <span class="pill t-rose">本番</span></h3>
+          <ul class="checks">
+            <li><label><input type="checkbox" id="c3-1"><span>週3〜5件のペースで応募する（年明け〜春は求人が増えやすい時期）</span></label></li>
+            <li><label><input type="checkbox" id="c3-2"><span>面接は休みの日にまとめて入れる。オンライン面接も活用</span></label></li>
+            <li><label><input type="checkbox" id="c3-3"><span>大学職員を受けるなら、筆記試験・適性検査の対策をしておく</span></label></li>
+            <li><label><input type="checkbox" id="c3-4"><span>面接ごとに「聞かれたこと・うまく答えられなかったこと」を記録</span></label></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="gate-row">
+        <div class="gate-tag"><span class="g">GATE 4</span><span class="d">2027年4〜5月</span></div>
+        <div class="gate-body">
+          <h3>内定と退職準備 <span class="pill t-gold">決断</span></h3>
+          <ul class="checks">
+            <li><label><input type="checkbox" id="c4-1"><span>休日・残業・試用期間・賞与・勤務地を書面（労働条件通知書）で確認</span></label></li>
+            <li><label><input type="checkbox" id="c4-2"><span>就業規則で「退職の申し出は何か月前か」を確認</span></label></li>
+            <li><label><input type="checkbox" id="c4-3"><span>賞与の支給日と退職日を照らし合わせて、損のない日を選ぶ</span></label></li>
+            <li><label><input type="checkbox" id="c4-4"><span>内定承諾後に、直属の上司へ退職の意思を伝える</span></label></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 書類・面接 ===== -->
+  <section id="interview">
+    <div class="sec-head">
+      <p class="eyebrow">Interview Kit</p>
+      <h2>書類・面接で使えるフレーズ</h2>
+      <p class="lead">面接で話す用だから、例文のところだけは敬語にしてあるよ。</p>
+    </div>
+    <div class="two">
+      <div class="card">
+        <h3>志望動機のひな形</h3>
+        <p class="script">空港で毎日、旅立つ方の不安に寄り添い、送り出してきました。<em>（具体的なエピソード）</em>を通して、人の「次の一歩」を支えることに一番やりがいを感じると気づきました。これからは一度きりの出会いではなく、<em>学生／働く人</em>の成長に長く関われる仕事として、<em>御社の〇〇</em>に挑戦したいと考えています。</p>
+        <p class="note">「一度きりの出会い」から「長く関わりたい」へ、っていう流れにすると、なんで転職するのかが自然に伝わるよ。</p>
+      </div>
+      <div class="card">
+        <h3>退職理由の伝え方</h3>
+        <div class="ng"><span class="mono">NG</span><span>シフトがきつくて、体力的に続けられないと思った</span></div>
+        <div class="ok"><span class="mono">OK</span><span>人の成長に継続して関わる仕事に軸足を移したいと考えました。そのために、長く安定して力を発揮できる環境を選びたいと思っています</span></div>
+        <p class="note">生活リズムっていう本音も大事な条件。面接では「前向きな理由 → 条件」の順で話せばちゃんと伝わるよ。</p>
+      </div>
+    </div>
+    <div class="card">
+      <h3>よく聞かれる質問と答え方のコツ</h3>
+      <div class="qa">
+        <div><b>「なぜ今、グランドスタッフを辞めるのですか？」</b><span>上の退職理由の形でOK。グランドスタッフの仕事を悪く言わずに、そこで学んだことに触れよう。</span></div>
+        <div><b>「人事（大学職員）の仕事をどう理解していますか？」</b><span>華やかなところだけじゃなく、事務作業や調整も多いってわかってるよ、と伝えられると◎。</span></div>
+        <div><b>「数字の目標についてどう思いますか？」（人材業界でよく聞かれる）</b><span>定時運航や接客評価みたいに、目標を意識して動いた経験で答えるといいよ。</span></div>
+        <div><b>「パソコンはどのくらい使えますか？」</b><span>Excel・Word・PowerPointで何ができるかを具体的に。自信がなければ先に練習しておこう。</span></div>
+        <div><b>「つらかった場面と、その乗り越え方は？」</b><span>イレギュラー対応の話がぴったり。心のケア系の仕事なら、自分の気持ちの整え方にも触れてみて。</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 注意点 ===== -->
+  <section id="caution">
+    <div class="sec-head">
+      <p class="eyebrow">Turbulence</p>
+      <h2>気をつけたいこと</h2>
+    </div>
+    <div class="warn-list">
+      <div class="warn"><b>年収が一時的に下がるかも</b><span>未経験の仕事に移ると、手当がなくなる分下がることもあるよ。生活費の最低ラインを先に決めておくと安心。</span></div>
+      <div class="warn"><b>人材業界は営業っぽさが強め</b><span>「キャリア支援」って書いてあっても、実際は数字目標と平日夜の面談がメインのことも。面接で1日の流れを聞いてみよう。</span></div>
+      <div class="warn"><b>大学職員は狭き門</b><span>人気があって倍率が高くなりがち。第一志望にしつつ、会社の人事も一緒に受けておくのが安全。</span></div>
+      <div class="warn"><b>心理の国家資格は長期戦</b><span>公認心理師は大学や大学院で決められた科目を学ぶ必要があるよ。まずはキャリアコンサルタントや産業カウンセラーから始めるのが現実的。</span></div>
+      <div class="warn"><b>先に辞めないで！</b><span>収入が止まると焦って妥協しがち。内定が出るまではグランドスタッフを続けながら動こう。</span></div>
+      <div class="warn"><b>「土日休み」の中身をチェック</b><span>大学は入試やオープンキャンパスで土日に出勤する時期もあるよ。振替休日がちゃんと取れるかまで確かめておくと安心。</span></div>
+    </div>
+  </section>
+
+</div>
+
+<script>
+(function () {
+  // ---- 職種データ ----
+  // steps: [短いラベル, 見出し, [やること...]]
+  var jobs = [
+    { name: "事業会社の人事（新卒採用担当）", sub: "人事アシスタント・採用事務からの入社も含む", r: [4,4,3,5], g: "◎", gc: "a", pick: true,
+      pill: "第一候補", pc: "t-rose",
+      what: "説明会の運営、応募者対応、面接調整、内定者フォロー",
+      fit: "学生と接する機会が多く、会社の顔として印象力が活きる",
+      care: "最初は事務作業が多め。業界はメーカー・IT・サービスなど幅広く選べる",
+      period: "1〜3か月",
+      flow: ["書類", "適性検査（会社による）", "面接 2〜3回", "内定"],
+      steps: [
+        ["準備", "人事の仕事を知る", ["採用の1年の流れ（広報 → 説明会 → 面接 → 内定者フォロー）をざっくり知っておく", "「なんで人事？」を自分の言葉で説明できるようにする", "Excel・PowerPointの基本を練習"]],
+        ["求人探し", "入口になる求人を探す", ["「人事アシスタント」「採用事務」「未経験OK」で検索", "管理部門に強いエージェントにも相談", "年間休日と残業時間もチェック"]],
+        ["書類", "書類をつくる", ["グランドスタッフの経験を「調整力・正確さ・印象力」に言い換える", "志望動機は会社ごとに少しずつ変える"]],
+        ["面接", "面接を受ける", ["人事担当 → 部長・役員の順で進むことが多い", "「人事の仕事で大変そうなことは？」に答えられるように", "逆質問で「入社して1年目の仕事」を聞いてみる"]],
+        ["内定", "条件を確認する", ["配属が採用担当か、労務なども兼ねるのか", "休日・残業・試用期間を書面で確認"]]
+      ],
+      tip: "いきなり「採用担当」じゃなくても、人事部に入れればチャンスは多いよ。アシスタントの求人も積極的に見てみて。" },
+    { name: "大学職員（キャリアセンター・学生支援）", sub: "私立大学の正職員・契約職員", r: [5,5,2,5], g: "◎", gc: "a", pick: true,
+      pill: "第一候補", pc: "t-rose",
+      what: "就職相談、ガイダンス企画、企業との窓口、学生生活のサポート",
+      fit: "学生支援・生活リズム・長く働けることがすべてそろう",
+      care: "倍率が高くて選考も長め。配属が総務や経理になることもある",
+      period: "2〜4か月（長め）",
+      flow: ["エントリーシート", "筆記・適性検査", "グループ面接・討論", "個人面接 2〜3回", "内定"],
+      steps: [
+        ["準備", "大学の仕事を知る", ["教務・学生支援・キャリア・入試・総務などの部署があると知っておく", "受けたい大学の特色や今後の計画（公式サイトに載ってる）を読む", "SPIなど筆記試験の対策を始める"]],
+        ["求人探し", "募集をつかまえる", ["気になる大学の採用ページをこまめにチェック", "大学職員に強い求人サイト・エージェントに登録", "契約職員から正職員をめざす道もある"]],
+        ["書類", "エントリーシートを書く", ["「本学で取り組みたいこと」みたいな大学ならではの質問が多い", "締切がきっちり決まってるので早めに出す"]],
+        ["選考", "筆記と面接", ["筆記 → グループ面接や討論 → 個人面接の順が多い", "「学生にどう関わりたいか」を具体的に話せるように"]],
+        ["内定", "入職の準備", ["入職の時期は大学によって違うので確認", "最初の配属がキャリアセンター以外のこともあると知っておく"]]
+      ],
+      tip: "倍率が高いから、いくつかの大学に出すのが基本。落ちても気にしすぎないでね。" },
+    { name: "人材紹介のキャリアアドバイザー", sub: "新卒・第二新卒・若手向け", r: [3,4,5,3], g: "○", gc: "b",
+      pill: "入りやすい", pc: "t-sky",
+      what: "求職者との面談、求人の紹介、面接対策、内定までの伴走",
+      fit: "未経験歓迎が多く、面談スキルが早く身につく",
+      care: "数字目標あり。平日夜や土曜に面談が入ることも",
+      period: "1〜2か月（早め）",
+      flow: ["書類", "面接 2〜3回（模擬面談あり）", "内定"],
+      steps: [
+        ["準備", "業界のしくみを知る", ["人材紹介は「企業から紹介料をもらう」ビジネスだと理解しておく", "数字目標について自分はどう考えるか整理", "自分の転職活動の経験も、そのまま話のネタになる"]],
+        ["求人探し", "会社を選ぶ", ["「キャリアアドバイザー 未経験」で検索", "新卒・第二新卒・若手向けの会社だと学生支援に近い", "面談の時間帯（平日夜・土曜）を確認"]],
+        ["書類", "書類をつくる", ["「話を聴いて、提案した」経験を前に出す", "目標を意識して動いたエピソードを1つ入れる"]],
+        ["面接", "面接を受ける", ["スピードが早めで、2〜3週間で決まることも", "模擬面談（ロープレ）がある会社も。「聴く → まとめる → 提案」を練習"]],
+        ["内定", "条件を確認する", ["給料のうち成果給（インセンティブ）がどのくらいか", "土日休みか、残業はどのくらいか"]]
+      ],
+      tip: "数字目標はあるけど、面談スキルが一気に身につく仕事。2〜3年やってから人事や大学に移る人も多いよ。" },
+    { name: "採用支援・採用代行（RPO）", sub: "企業の採用業務を請け負う会社", r: [3,4,4,3], g: "○", gc: "b",
+      pill: "入りやすい", pc: "t-sky",
+      what: "複数企業の説明会運営、応募者対応、スカウト送信",
+      fit: "いろいろな会社の採用を経験でき、人事への転職につながる",
+      care: "繁忙期（春〜夏）は忙しくなりやすい",
+      period: "1〜2か月",
+      flow: ["書類", "PCスキルチェック（会社による）", "面接 1〜3回", "内定"],
+      steps: [
+        ["準備", "RPOを知る", ["企業の採用業務を代わりにやる仕事だと理解しておく", "求人サイトやスカウトのしくみをざっくり調べる"]],
+        ["求人探し", "求人を探す", ["「採用代行」「RPO」「採用アシスタント」で検索", "担当する会社の数や、任される業務の範囲を確認"]],
+        ["書類", "書類をつくる", ["正確さ・スピード・いくつも同時に進める力をアピール", "搭乗手続きの経験がそのまま活きる"]],
+        ["面接", "面接を受ける", ["タイピングやExcelのチェックがあることも", "「いろんな会社の採用に関われる」ことへの興味を伝える"]],
+        ["内定", "条件を確認する", ["繁忙期の残業や、在宅勤務ができるか", "事業会社の人事に移った先輩がいるか聞いてみる"]]
+      ],
+      tip: "人事への近道になりやすい仕事。経験を積んでから、会社の採用担当にステップアップできるよ。" },
+    { name: "社内公募・グループ内の人事／研修部門", sub: "制度があれば今の会社に残ったまま挑戦", r: [4,3,3,5], g: "○", gc: "b",
+      pill: "要確認", pc: "t-gold",
+      what: "採用・研修・社員教育などの部署への異動",
+      fit: "収入や福利厚生を保ったまま方向転換できる",
+      care: "募集があるかどうかは会社次第。転職活動と一緒に確認してみて",
+      period: "会社の公募時期しだい",
+      flow: ["公募に申請", "書類審査", "受け入れ部署と面談", "異動決定"],
+      steps: [
+        ["制度確認", "制度を調べる", ["社内ポータルや人事に、公募制度やグループ会社の募集があるか確認", "応募の条件（勤続年数など）をチェック"]],
+        ["実績づくり", "今のうちに実績をつくる", ["新人指導や研修の手伝いなど「人を育てる」経験を積む", "上司に将来やりたいことを伝えておく"]],
+        ["申請", "申請書を出す", ["志望理由と「異動したらやりたいこと」を具体的に書く"]],
+        ["面談", "面談を受ける", ["受け入れる部署の人と面談", "今の職場での実績と、それを人事でどう活かすかを話す"]],
+        ["異動", "異動が決まる", ["異動の時期は会社のサイクルによる", "外の転職活動と並行するなら、タイミングを調整"]]
+      ],
+      tip: "外への転職活動と並行してOK。今の福利厚生を保ったまま方向転換できるのが一番の強み。" },
+    { name: "EAP・メンタルヘルス支援企業", sub: "まずは運営・コーディネーター職から", r: [4,4,2,4], g: "△", gc: "c",
+      pill: "資格と一緒に", pc: "t-green",
+      what: "企業向け相談窓口の運営、面談の調整、研修の手配",
+      fit: "心のメンテナンスに一番近い。将来の相談員につながる",
+      care: "相談員になるには資格や経験が必要。求人も少なめ",
+      period: "求人しだい（長めに見ておく）",
+      flow: ["書類", "面接 2〜3回（ロールプレイあり）", "内定"],
+      steps: [
+        ["資格の勉強", "資格の勉強を始める", ["キャリアコンサルタントか産業カウンセラーの講座をスタート", "書類に「学習中」と書けるだけでも印象が変わる", "メンタルヘルス・マネジメント検定も手軽に取れる"]],
+        ["求人探し", "求人を待ちかまえる", ["「EAP」「メンタルヘルス 企業」「相談窓口 運営」で検索", "求人が少ないので新着通知を設定しておく"]],
+        ["書類", "書類をつくる", ["傾聴の経験と、勉強中の資格を書く", "守秘義務や個人情報への意識も伝える"]],
+        ["面接", "面接を受ける", ["相談対応のロールプレイがあることも", "「なぜ心のケアに関わりたいか」を自分の経験から話す"]],
+        ["内定", "条件を確認する", ["将来、相談員になれるキャリアパスがあるか", "研修制度があるか"]]
+      ],
+      tip: "いきなり狙うより、人事や大学で経験を積んでからの方が通りやすいことも。まずは資格の勉強から始めよう。" }
+  ];
+
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  // 「大学職員（キャリアセンター…）」のような名前は、カッコ部分を2行目に分けて変な位置で折り返さないようにする
+  function nameHtml(s) {
+    var i = s.indexOf("（");
+    return i > 0 ? esc(s.slice(0, i)) + '<span class="paren">' + esc(s.slice(i)) + '</span>' : esc(s);
+  }
+  function dots(n) {
+    var s = '<span class="dots" role="img" aria-label="5段階中' + n + '">';
+    for (var i = 0; i < 5; i++) s += '<span' + (i < n ? ' class="on"' : '') + '></span>';
+    return s + '</span>';
+  }
+  var tb = document.getElementById("matrix-body");
+  var cards = document.getElementById("job-cards");
+  var rows = "", cs = "";
+  jobs.forEach(function (j, idx) {
+    rows += "<tr><td><b>" + j.name + "</b><small>" + j.sub + "</small></td>";
+    j.r.forEach(function (v) { rows += "<td>" + dots(v) + "</td>"; });
+    rows += '<td class="grade ' + j.gc + '">' + j.g + "</td></tr>";
+    cs += '<article class="job' + (j.pick ? " pick" : "") + '" data-i="' + idx + '" role="button" tabindex="0" aria-pressed="false" aria-controls="steps-panel">' +
+      '<div class="job-head"><h3>' + nameHtml(j.name) + '</h3><span class="pill ' + j.pc + '">' + j.pill + '</span></div>' +
+      '<dl><dt>仕事内容</dt><dd>' + j.what + '</dd><dt>合う理由</dt><dd>' + j.fit + '</dd><dt>注意点</dt><dd>' + j.care + '</dd></dl>' +
+      '<span class="open-hint"></span></article>';
+  });
+  tb.innerHTML = rows;
+  cards.innerHTML = cs;
+
+  // ---- 内定までのステップ図 ----
+  var jobEls = Array.prototype.slice.call(cards.querySelectorAll(".job"));
+  var panel = document.getElementById("steps-panel");
+  function renderSteps(i) {
+    var j = jobs[i];
+    jobEls.forEach(function (el, k) {
+      var on = k === i;
+      el.setAttribute("aria-pressed", on ? "true" : "false");
+      el.querySelector(".open-hint").textContent = on ? "▼ 下にステップを表示中" : "▶ 内定までのステップを見る";
+    });
+    document.getElementById("sp-title").innerHTML = nameHtml(j.name);
+    document.getElementById("sp-period").textContent = "期間の目安：" + j.period;
+    document.getElementById("sp-rail").innerHTML = j.steps.map(function (s, k) {
+      return '<li' + (k === j.steps.length - 1 ? ' class="goal"' : '') + '><span class="n">' + (k + 1) + '</span><span class="l">' + esc(s[0]) + '</span></li>';
+    }).join("");
+    document.getElementById("sp-flow").innerHTML = j.flow.map(function (f, k) {
+      return '<span class="fs">' + (k ? '<span class="fa" aria-hidden="true">→</span>' : '') + '<span class="fp' + (k === j.flow.length - 1 ? ' goal' : '') + '">' + esc(f) + '</span></span>';
+    }).join("");
+    document.getElementById("sp-steps").innerHTML = j.steps.map(function (s, k) {
+      return '<div class="step"><div class="step-tag"><span class="mono">STEP ' + (k + 1) + '</span><b>' + esc(s[1]) + '</b></div><ul>' +
+        s[2].map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("") + "</ul></div>";
+    }).join("");
+    document.getElementById("sp-tip").textContent = j.tip;
+  }
+  function choose(el) {
+    renderSteps(+el.getAttribute("data-i"));
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    try { panel.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" }); } catch (e) { panel.scrollIntoView(); }
+  }
+  jobEls.forEach(function (el) {
+    el.addEventListener("click", function () { choose(el); });
+    el.addEventListener("keydown", function (e) {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); choose(el); }
+    });
+  });
+  renderSteps(0);
+
+  // ---- チェックリスト（この端末に保存） ----
+  var KEY = "gs-roadmap-checks";
+  var saved = {};
+  try { saved = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) { saved = {}; }
+  var boxes = Array.prototype.slice.call(document.querySelectorAll(".checks input"));
+  var bar = document.getElementById("bar"), count = document.getElementById("count");
+  function update() {
+    var done = boxes.filter(function (b) { return b.checked; }).length;
+    count.textContent = done + " / " + boxes.length;
+    bar.style.width = (boxes.length ? done / boxes.length * 100 : 0) + "%";
+  }
+  boxes.forEach(function (b) {
+    if (saved[b.id]) b.checked = true;
+    b.addEventListener("change", function () {
+      saved[b.id] = b.checked;
+      try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) {}
+      update();
+    });
+  });
+  update();
+})();
+</script>
